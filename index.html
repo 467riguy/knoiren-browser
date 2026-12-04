@@ -2674,7 +2674,7 @@ void main() {
             const siteLink = document.createElement('a');
             siteLink.className = 'nt-bookmark';
             siteLink.href = 'https://ltorl.github.io/Skrypt-browser';
-            siteLink.textContent = 'Skrypt';
+            siteLink.textContent = '';
             // It starts tucked away behind the pipe, which slides it out and
             // back again on every click.
             const pipe = document.createElement('button');
@@ -2695,7 +2695,7 @@ void main() {
                 siteLink.tabIndex = open ? -1 : 0;
                 pipe.setAttribute('aria-expanded', open ? 'false' : 'true');
             });
-            share.append('Share with ', shareLink, pipe, reveal);
+            share.append(' ', shareLink, pipe, reveal);
             // Opens in a tab of the real browser, not a Skrypt tab.
             shareLink.target = '_blank';
             shareLink.rel = 'noopener';
