@@ -1789,15 +1789,6 @@ void main() {
             },
         };
         const WEBPAGE_RE = new RegExp('^Skrypt://(' + Object.keys(WEBPAGES).join('|') + ')/?$', 'i');
-        // Theme definitions — inserted after WEBPAGE_RE
-const THEMES = {
-  default: { bg: '#282828', fg: '#3c3c3c', text: '#e8e8e8', muted: '#9aa0a6', name: 'Default' },
-  light:   { bg: '#fafafa', fg: '#2d2d2d', text: '#111111', muted: '#555555', name: 'Light' },
-  sepia:   { bg: '#f5ebe2', fg: '#3e3932', text: '#26211e', muted: '#6b655c', name: 'Sepia' },
-  solarized: { bg: '#002b36', fg: '#073642', text: '#657b83', muted: '#93a1a1', name: 'Solarized' },
-  nord:    { bg: '#2e3440', fg: '#d8dee9', text: '#8fbcbb', muted: '#4c566a', name: 'Nord' },
-};
-
 
         const SETTINGS_ICON = 'data:image/svg+xml,' + encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" ' +
@@ -3051,28 +3042,6 @@ const THEMES = {
             });
         }
 
-function buildThemeSection(inner) {
-  inner.appendChild(settingsSection('Theme'));
-  const row = document.createElement('div');
-  row.className = 'set-field';
-  const label = document.createElement('span');
-  label.textContent = 'Theme';
-  const select = document.createElement('select');
-  select.style.cssText = 'flex:1; min-width: 0;';
-  for (const [key, t] of Object.entries(THEMES)) {
-    const opt = document.createElement('option');
-    opt.value = key;
-    opt.textContent = t.name;
-    if (localStorage.getItem('skrypt-theme') === key) opt.selected = true;
-    select.appendChild(opt);
-  }
-  row.append(label, select);
-  select.addEventListener('change', (e) => {
-    setTheme(e.target.value);
-  });
-  inner.appendChild(row);
-}
-
         function renderSettings(tab) {
             if (!tab.settingsEl) return;
             const inner = tab.settingsEl.querySelector('.set-inner');
@@ -3090,40 +3059,12 @@ function buildThemeSection(inner) {
             buildBackgroundSection(inner);
             buildWindowSection(inner);
             buildMutedSection(inner);
-            buildThemeSection(inner);
         }
 
         // Settings state is global, so every open settings tab has to be redrawn.
         function renderAllSettings() {
             tabs.forEach(t => { if (t.settingsEl) renderSettings(t); });
         }
-        
-        function setTheme(name) {
-  const t = THEMES[name];
-  if (!t) return;
-  // Remove any previously-added theme stylesheet
-  const old = document.querySelector('#theme-styles');
-  if (old) old.remove();
-  const style = document.createElement('style');
-  style.id = 'theme-styles';
-  style.textContent = ':root { --bg:' + t.bg + '; --fg:' + t.fg + '; --text:' + t.text + '; --muted:' + t.muted + '; }';
-  document.head.appendChild(style);
-  localStorage.setItem('skrypt-theme', name);
-}
-
-// Initialize on load — insert inside the `if (PX.home)` block, after the existing lines:
-if (PX.home) {
-  startBackground();
-  renderBookmarks();
-  initProxy();
-  const first = createTab();
-  const want = PX.here && PX.here.searchParams.get('url');
-  if (want && first) navigateTab(first, want);
-  // ADD THESE TWO LINES:
-  const saved = localStorage.getItem('skrypt-theme');
-  setTheme(saved || 'default');
-}
-
 
         function showSettings(tab) {
             if (!tab) return;
